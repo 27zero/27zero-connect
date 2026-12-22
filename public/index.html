@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>27zero Reports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<section id="login" class="login hidden">
+  <div class="login-glow"></div>
+  <div class="login-box">
+    <div class="login-lang lang-toggle"><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+    <img class="logo-img logo-img-lg" src="marcas/27zero-blanco.png" alt="27zero.">
+    <div class="eyebrow eyebrow-dark"><span class="bar"></span><span data-t="Reportes|Reports">Reports</span></div>
+    <h1 data-t="Tus datos de marketing. En un solo lugar.|Your marketing data. In one place.">Your marketing data. In one place.</h1>
+    <p data-t="GA4, Google Ads, LinkedIn y HubSpot, con las mismas reglas para todos los reportes.|GA4, Google Ads, LinkedIn and HubSpot, with the same rules for every report.">GA4, Google Ads, LinkedIn and HubSpot, with the same rules for every report.</p>
+    <div id="gbtn"></div>
+    <div id="loginMsg" class="login-msg"></div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+  <header class="top">
+    <img class="logo-img" src="marcas/27zero-blanco.png" alt="27zero.">
+    <div class="eyebrow eyebrow-dark top-eb" data-t="Reportes|Reports">Reports</div>
+    <div class="top-cliente" id="secCliente">
+      <label for="cliente" data-t="Cliente|Client">Client</label>
+      <select id="cliente"></select>
+    </div>
+    <div class="top-right">
+      <span id="demoBadge" class="badge badge-orange hidden" data-t="Modo demo|Demo mode">Demo mode</span>
+      <div class="lang-toggle" title="Language / Idioma"><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+      <button id="btnConexiones" class="btn-top"><i data-lucide="plug"></i><span data-t="Conexiones|Connections">Connections</span></button>
+      <button id="btnUsuarios" class="btn-top hidden"><i data-lucide="users"></i><span data-t="Usuarios|Users">Users</span></button>
+      <span id="userName" class="user"></span>
+      <span id="userRol" class="badge"></span>
+      <button id="btnSalir" class="btn-ghost-dark" data-tt="Cerrar sesión|Sign out" title="Sign out"><i data-lucide="log-out"></i></button>
+    </div>
+  </header>
+
+  <main class="results" id="results">
+    <div class="res-head">
+      <div class="res-title">
+        <img id="brandLogo" class="brand-logo hidden" alt="">
+        <div>
+          <div class="eyebrow" id="resEyebrow"></div>
+          <h2 id="resTitulo"></h2>
+          <div class="res-sub" id="resSub"></div>
+        </div>
+      </div>
+      <div class="res-actions">
+        <button id="btnGuardar" class="btn-ghost" disabled><i data-lucide="bookmark"></i><span data-t="Guardar|Save">Save</span></button>
+        <button id="btnLink" class="btn-ghost" disabled><i data-lucide="link"></i><span data-t="Copiar enlace|Copy link">Copy link</span></button>
+        <button id="btnCsv" class="btn-ghost" disabled><i data-lucide="download"></i>CSV</button>
+        <button id="btnPdf" class="btn-ghost btn-pdf" disabled><i data-lucide="file-text"></i><span data-t="Descargar PDF|Download PDF">Download PDF</span></button>
+      </div>
+    </div>
+
+    <!-- Modos: scorecard (inicio), plantillas, informe personalizado -->
+    <div class="modebar" id="modebar">
+      <button id="btnModoScorecard" class="mode on"><i data-lucide="layout-dashboard"></i><span data-t="Resumen mensual|Monthly scorecard">Monthly scorecard</span></button>
+      <button id="btnModoPlantillas" class="mode"><i data-lucide="layout-template"></i><span data-t="Plantillas|Templates">Templates</span></button>
+      <button id="btnModoPersonalizado" class="mode"><i data-lucide="sliders-horizontal"></i><span data-t="Informe personalizado|Custom report">Custom report</span></button>
+    </div>
+
+    <div class="panel hidden" id="panelPlantillas">
+      <div class="plantillas">
+        <button data-plantilla="campanas" data-t="Campañas pagas|Paid campaigns">Paid campaigns</button>
+        <button data-plantilla="embudo" data-t="Embudo semanal|Weekly funnel">Weekly funnel</button>
+        <button data-plantilla="organico" data-t="LinkedIn orgánico|Organic LinkedIn">Organic LinkedIn</button>
+        <button data-plantilla="sitio" data-t="Sitio web (GA4)|Website (GA4)">Website (GA4)</button>
+        <button data-plantilla="paginas" data-t="Páginas más vistas|Top pages">Top pages</button>
+        <button data-plantilla="blog" data-t="Blog|Blog">Blog</button>
+        <button data-plantilla="referencias" data-t="Canales y referencias|Channels and referrals">Channels and referrals</button>
+      </div>
+      <div class="sec-guardados">
+        <div class="eyebrow" data-t="Mis reportes guardados|My saved reports">My saved reports</div>
+        <div id="guardados" class="guardados"></div>
+      </div>
+    </div>
+
+    <div class="panel hidden" id="panelBuilder">
+      <div class="builder-grid">
+        <div class="sec">
+          <div class="eyebrow"><span data-t="Fuentes|Sources">Sources</span> <a data-todos="pla" data-t="todas|all">all</a></div>
+          <div class="chips" id="pla"></div>
+        </div>
+        <div class="sec">
+          <div class="eyebrow"><span data-t="Dividir por|Split by">Split by</span> <a data-limpiar="dim" data-t="limpiar|clear">clear</a></div>
+          <div class="chips" id="dim"></div>
+          <div class="hint" data-t="El número es el orden de las columnas.|The number is the column order.">The number is the column order.</div>
+        </div>
+        <div class="sec sec-wide">
+          <div class="eyebrow"><span data-t="Métricas|Metrics">Metrics</span> <a data-limpiar="met" data-t="limpiar|clear">clear</a></div>
+          <div id="metricas"></div>
+          <div class="hint" data-t="Pasa el mouse sobre una métrica para ver su nombre técnico en cada plataforma. Las de borde punteado se calculan sobre los totales.|Hover over a metric to see its technical name on each platform. Dashed ones are calculated on totals.">Hover over a metric to see its technical name on each platform. Dashed ones are calculated on totals.</div>
+        </div>
+        <div class="sec">
+          <div class="eyebrow" data-t="Filtro|Filter">Filter</div>
+          <input type="text" id="filtro" data-tp="Campaña o página contiene… (ej. /blog/)|Campaign or page contains… (e.g. /blog/)" placeholder="Campaign or page contains… (e.g. /blog/)">
+        </div>
+        <div class="sec sec-run">
+          <button id="btnConsultar" class="btn-primary" data-t="Obtener datos|Run report">Run report</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de fechas -->
+    <div class="datebar">
+      <div class="db-field">
+        <label for="periodo" data-t="Periodo|Period">Period</label>
+        <select id="periodo"></select>
+      </div>
+      <div class="db-field db-range">
+        <label data-t="Fechas|Dates">Dates</label>
+        <div class="db-dates">
+          <input type="date" id="desde" data-tl="Desde|From" aria-label="From">
+          <span class="db-arrow">→</span>
+          <input type="date" id="hasta" data-tl="Hasta|To" aria-label="To">
+        </div>
+      </div>
+      <div class="db-field">
+        <label for="comparar" data-t="Comparar con|Compare to">Compare to</label>
+        <select id="comparar">
+          <option value="ninguno" data-t="Sin comparación|No comparison">No comparison</option>
+          <option value="anterior" data-t="Periodo anterior|Previous period">Previous period</option>
+          <option value="anio" data-t="Mismo periodo del año anterior|Same period last year">Same period last year</option>
+          <option value="anio2" data-t="Mismo periodo hace 2 años|Same period 2 years ago">Same period 2 years ago</option>
+        </select>
+      </div>
+      <div class="db-hint" id="rangoDatos"></div>
+    </div>
+
+    <div id="avisos"></div>
+    <div id="kpis" class="kpis"></div>
+
+    <div class="card nar-card hidden" id="narResumenCard">
+      <div class="card-head"><div class="eyebrow" data-t="Análisis del periodo|Period analysis">Period analysis</div></div>
+      <div class="nar" data-sec="resumen"></div>
+    </div>
+
+    <div id="scorecard" class="scorecard hidden"></div>
+
+    <div class="card hidden" id="chartCard">
+      <div class="card-head">
+        <div class="eyebrow" id="chartTitle"></div>
+        <div class="chart-ctrls">
+          <select id="chartTipo" class="select-sm" data-tt="Tipo de gráfica|Chart type" title="Chart type">
+            <option value="auto" data-t="Automático|Automatic">Automatic</option>
+            <option value="linea" data-t="Líneas|Lines">Lines</option>
+            <option value="area" data-t="Área|Area">Area</option>
+            <option value="barras" data-t="Barras|Bars">Bars</option>
+            <option value="barrash" data-t="Barras horizontales|Horizontal bars">Horizontal bars</option>
+            <option value="apiladas" data-t="Barras apiladas|Stacked bars">Stacked bars</option>
+            <option value="dona" data-t="Dona|Donut">Donut</option>
+          </select>
+          <select id="chartMetric" class="select-sm" data-tt="Métrica del gráfico|Chart metric" title="Chart metric"></select>
+        </div>
+      </div>
+      <div class="chart-note hint" id="chartNote"></div>
+      <div class="chart-wrap"><canvas id="chart"></canvas></div>
+      <div class="nar nar-sub" data-sec="grafico"></div>
+    </div>
+
+    <div class="card hidden" id="tableCard">
+      <div class="card-head"><div class="eyebrow" data-t="Tabla|Table">Table</div><span class="hint" id="nFilas"></span></div>
+      <div class="table-wrap"><table id="tabla"></table></div>
+      <div class="nar nar-sub" data-sec="tabla"></div>
+    </div>
+
+    <div id="vacio" class="vacio hidden">
+      <div class="vacio-dots"></div>
+      <p data-t="Sin datos todavía.|No data yet.">No data yet.</p>
+    </div>
+  </main>
+</div>
+
+<!-- ============ USUARIOS (solo admin) ============ -->
+<div id="conexModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box conex-box">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow" id="conexCliente"></div>
+        <h3 data-t="Conexiones de datos|Data connections">Data connections</h3>
+      </div>
+      <button class="btn-icon" id="conexCerrar" data-tt="Cerrar|Close" title="Close"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <p class="hint" data-t="Conecta cada plataforma una sola vez con tu usuario. Los datos se actualizan solos cada noche.|Connect each platform once with your own login. Data refreshes automatically every night.">Connect each platform once with your own login. Data refreshes automatically every night.</p>
+      <div id="conexAviso" class="conex-aviso hidden"></div>
+      <div id="conexLista" class="conex-lista"></div>
+    </div>
+  </div>
+</div>
+
+<div id="usuariosModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow" data-t="Administración|Admin">Admin</div>
+        <h3 data-t="Usuarios y accesos|Users and access">Users and access</h3>
+      </div>
+      <button class="btn-icon" id="usuariosCerrar" data-tt="Cerrar|Close" title="Close"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="usr-layout">
+        <div>
+          <div class="usr-tools">
+            <input type="text" id="usrBuscar" data-tp="Buscar por nombre o correo|Search by name or email" placeholder="Search by name or email">
+            <button class="btn-ghost" id="usrNuevo"><i data-lucide="user-plus"></i><span data-t="Nuevo usuario|New user">New user</span></button>
+          </div>
+          <div class="table-wrap usr-table"><table id="usrTabla"></table></div>
+        </div>
+        <form id="usrForm" class="usr-form hidden" autocomplete="off">
+          <div class="eyebrow" id="usrFormTitulo"></div>
+          <label class="lbl" for="usrEmail" data-t="Correo (cuenta de Google)|Email (Google account)">Email (Google account)</label>
+          <input type="text" id="usrEmail">
+          <label class="lbl" for="usrNombre" data-t="Nombre|Name">Name</label>
+          <input type="text" id="usrNombre">
+          <label class="lbl" for="usrRol" data-t="Rol|Role">Role</label>
+          <select id="usrRol">
+            <option value="cliente" data-t="Cliente (solo sus clientes)|Client (only their clients)">Client (only their clients)</option>
+            <option value="admin" data-t="Equipo 27zero (todos los clientes)|27zero team (all clients)">27zero team (all clients)</option>
+          </select>
+          <div id="usrClienteCampos">
+            <div class="lbl" data-t="Clientes que puede ver|Clients they can see">Clients they can see</div>
+            <div id="usrClientes" class="usr-checks"></div>
+            <label class="lbl" for="usrAcceso" data-t="Qué puede usar|What they can use">What they can use</label>
+            <select id="usrAcceso">
+              <option value="completo" data-t="Todo: resumen mensual, plantillas e informe personalizado|Everything: monthly scorecard, templates and custom reports">Everything: monthly scorecard, templates and custom reports</option>
+              <option value="scorecard" data-t="Solo el resumen mensual|Monthly scorecard only">Monthly scorecard only</option>
+            </select>
+          </div>
+          <label class="usr-activo"><input type="checkbox" id="usrActivo" checked> <span data-t="Acceso activo|Access active">Access active</span></label>
+          <div class="usr-actions">
+            <button type="submit" class="btn-sm primary"><i data-lucide="check"></i><span data-t="Guardar|Save">Save</span></button>
+            <button type="button" class="btn-sm" id="usrCancelar" data-t="Cancelar|Cancel">Cancel</button>
+          </div>
+          <div class="hint" data-t="El cambio aplica la próxima vez que la persona entre al portal.|Changes apply the next time the person signs in.">Changes apply the next time the person signs in.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<div id="loading" class="loading hidden"><div class="loading-box"><div class="spinner"></div><div id="loadingMsg" class="loading-msg"></div></div></div>
+
+<script src="/api/config"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+<script src="conexiones.js"></script>
+</body>
+</html>

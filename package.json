@@ -1,0 +1,23 @@
+{
+  "name": "27zero-connect",
+  "private": true,
+  "type": "module",
+  "description": "27zero Connect: reportes de marketing con conexi\u00f3n OAuth (HubSpot, Google, LinkedIn).",
+  "scripts": {
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0",
+    "jose": "^5.9.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@vercel/node": "^5.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
